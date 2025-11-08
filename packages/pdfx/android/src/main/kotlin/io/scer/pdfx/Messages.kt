@@ -254,7 +254,7 @@ class Messages(private val binding : FlutterPlugin.FlutterPluginBinding,
         surfaceProducers.put(id, surfaceProducer)
 
         surfaceProducer.setCallback(object : Callback {
-            override fun onSurfaceAvailable() {
+            override fun onSurfaceCreated() {
                 documentStatesPerSurface[id]?.let { documentUpdate ->
                     onDocumentOrSurfaceChanged(
                         surfaceProducer.surface,
@@ -264,7 +264,7 @@ class Messages(private val binding : FlutterPlugin.FlutterPluginBinding,
                 }
             }
 
-            override fun onSurfaceCleanup() {
+            override fun onSurfaceDestroyed() {
                 // ignore - Surface is used once to draw bitmap
             }
         })
